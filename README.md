@@ -2,6 +2,8 @@
 
 **Python · scikit-learn · Churn modelling · Campaign ROI**
 
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/luciallf/telco-churn-retention-roi/blob/main/notebooks/churn_retention_roi.ipynb)
+
 > **Result:** _[fill in after running the notebook: e.g. "Calling the X % of customers with the highest churn score returns $Y net; calling everyone loses $Z."]_
 
 ## Business question
