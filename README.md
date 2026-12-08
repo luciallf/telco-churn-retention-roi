@@ -1,4 +1,4 @@
-# Which customers should a telecom call to stop churn?
+# What drives telecom churn, who will leave next, and who should we call?
 
 **Python · scikit-learn · Churn modelling · Campaign ROI**
 
@@ -8,9 +8,9 @@
 
 A churn model on its own does not tell the commercial team what to do. Every retention call costs money and every offer is a discount, also for customers who would have stayed anyway. I answer three questions:
 
-1. Which customer profiles churn most?
-2. How many customers should the campaign contact, and which ones, to maximise net profit?
-3. How sensitive is that decision to the campaign's success rate?
+1. Which variables drive churn the most?
+2. Which active customers are most likely to leave next?
+3. How many of them should a retention campaign contact to maximise net profit, and how sensitive is that to its success rate?
 
 ## Data
 
@@ -23,6 +23,8 @@ A churn model on its own does not tell the commercial team what to do. Every ret
 | Clean | [`src/data.py`](src/data.py) | Fixes `TotalCharges` (blank for new customers) and encodes the target |
 | Explore | [notebook §1](notebooks/churn_retention_roi.ipynb) | Churn rate by contract, payment method, internet service and tenure |
 | Model | [`src/model.py`](src/model.py) | Logistic regression vs gradient boosting, compared by AUC on a 25 % hold-out |
+| Drivers | [`src/drivers.py`](src/drivers.py) | Odds ratios (direction and size) and permutation importance (ranking) |
+| Predict | [notebook §2c](notebooks/churn_retention_roi.ipynb) | Out-of-fold churn probability for every active customer, risk tiers and a scored list in `reports/` |
 | Decide | [`src/roi.py`](src/roi.py) | Profit curve: net profit of contacting the top X % by churn score |
 | Stress-test | [notebook §4](notebooks/churn_retention_roi.ipynb) | Best decision under success rates from 15 % to 40 % |
 
@@ -30,12 +32,15 @@ Campaign assumptions (editable in the notebook): $5 per call, one free month off
 
 ## Results
 
+![Churn drivers](images/churn_drivers.png)
+
 ![Profit curve](images/profit_curve.png)
 
 | Finding | Evidence |
 | --- | --- |
-| _Who churns most_ | _…_ |
-| _Best model_ | _AUC …_ |
+| _Top 3 churn drivers_ | _…_ |
+| _Best model_ | _AUC …, precision … and recall … at threshold 0.5_ |
+| _Active customers at high risk_ | _… customers, $… monthly revenue_ |
 | _How many to call_ | _Top … % → $… net_ |
 | _When the campaign stops paying_ | _Success rate below … %_ |
 
@@ -50,7 +55,7 @@ pip install -r requirements.txt
 jupyter notebook notebooks/churn_retention_roi.ipynb
 ```
 
-Run all cells. The notebook saves the chart to `images/profit_curve.png`.
+Run all cells. The notebook saves the charts to `images/` and the scored list of active customers to `reports/active_customers_at_risk.csv`.
 
 ## Limitations
 
