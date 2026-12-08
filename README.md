@@ -4,7 +4,7 @@
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/luciallf/telco-churn-retention-roi/blob/main/notebooks/churn_retention_roi.ipynb)
 
-> **Result:** _[fill in after running the notebook: e.g. "Calling the X % of customers with the highest churn score returns $Y net; calling everyone loses $Z."]_
+> **Result:** churn is a first-year, month-to-month problem: 52.9 % of customers leave in their first 6 months. The model (AUC 0.845) flags **535 active customers at high risk, billing $42,711 a month**. Calling only the top 12 % by churn score returns **$4,427 net** on the test set; calling everyone loses about $60,000.
 
 ## Business question
 
@@ -40,15 +40,20 @@ Campaign assumptions (editable in the notebook): $5 per call, one free month off
 
 | Finding | Evidence |
 | --- | --- |
-| _Top 3 churn drivers_ | _…_ |
-| _Best model_ | _AUC …, precision … and recall … at threshold 0.5_ |
-| _Active customers at high risk_ | _… customers, $… monthly revenue_ |
-| _How many to call_ | _Top … % → $… net_ |
-| _When the campaign stops paying_ | _Success rate below … %_ |
+| Tenure is the strongest driver | Shuffling it drops AUC by 0.18 (next variable: 0.04). Churn is 52.9 % in the first 6 months, 9.5 % after 4 years |
+| Month-to-month contracts and fibre raise churn | Odds ratio 1.8 each; two-year contracts 0.5. Churn: 42.7 % month-to-month vs 2.8 % two-year |
+| A simple model is enough | Logistic regression AUC 0.847 vs 0.842 for gradient boosting; out-of-fold AUC 0.845, precision 0.66 and recall 0.55 at threshold 0.5 |
+| Probabilities are well calibrated | High-risk tier: 64 % predicted vs 66 % actual churn |
+| 535 active customers at high risk | $42,711 monthly revenue (13.5 % of active); all month-to-month, 86 % fibre, median tenure 10 months |
+| Call the top 12 %, not everyone | 211 calls reach 33 % of churners and return $4,427 net on the 1,761-customer test set |
+| Below 20 % success the campaign does not pay | At 40 % success, the best is the top 22 % (+$16,004) |
 
 ## Recommendation
 
-_[fill in: the 3-4 line recommendation from the notebook's conclusion]_
+1. **Target, don't blanket.** Call only the highest-risk customers ([scored list](reports/active_customers_at_risk.csv)); the free month given to customers who would have stayed is what makes mass campaigns lose money.
+2. **Act on the first year.** An onboarding programme for months 1-6 and an offer to move month-to-month customers to a 12-month contract attack the two strongest drivers.
+3. **Look into fibre.** Fibre customers pay more and churn more: review pricing and incident rates in that segment.
+4. **Pilot first.** The return depends on the success rate, so measure it on a small group before scaling up.
 
 ## How to run it
 
